@@ -1,0 +1,234 @@
+{
+  "hospitalName": "GuardianEye Memorial Hospital & Medical Research Center",
+  "campus": {
+    "totalFloors": 4,
+    "wings": ["North Wing", "South Wing", "Central Diagnostic Tower", "East Surgical Pavilion"],
+    "entrances": ["Main Lobby (Ground Floor, North)", "Emergency Entrance (Ground Floor, South-East)", "Outpatient Check-in (Ground Floor, West)"]
+  },
+  "departments": [
+    {
+      "code": "CARD",
+      "name": "Cardiology & Cardiac Care",
+      "synonyms": ["heart specialist", "cardiac", "cardiologist", "heart doctor", "chest pain clinic", "இதய மருத்துவர்", "दिल के डॉक्टर", "గుండె వైద్యుడు"],
+      "floor": 2,
+      "room": "214",
+      "wing": "North Wing",
+      "headDoctor": "Dr. Sarah Jenkins, MD, FACC",
+      "services": ["ECG", "Echocardiography", "Holter Monitoring", "Stress Testing", "Arrhythmia Clinic", "Heart Failure Management"],
+      "waitTimeMinutes": 18,
+      "operatingHours": "08:00 AM - 07:00 PM",
+      "accessibility": {
+        "elevatorNearest": "Elevator Bank A (North Wing)",
+        "wheelchairRoute": "From Main Lobby, take Elevator Bank A to Floor 2, turn left, Room 214 is 20m ahead on the right.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "For Cardiac Stress Tests, avoid caffeine for 24 hours and wear comfortable athletic clothing."
+    },
+    {
+      "code": "LAB",
+      "name": "Central Pathology & Blood Collection Lab",
+      "synonyms": ["blood test", "pathology", "lab test", "phlebotomy", "urine test", "blood draw", "இரத்த பரிசோதனை", "खून की जांच", "రక్త పరీక్ష"],
+      "floor": 1,
+      "room": "108",
+      "wing": "Central Diagnostic Tower",
+      "headDoctor": "Dr. Ramesh Patel, MD (Pathology)",
+      "services": ["Complete Blood Count (CBC)", "Lipid Panel", "HbA1c", "Liver Function Test", "Kidney Function Test", "Thyroid Profile"],
+      "waitTimeMinutes": 8,
+      "operatingHours": "06:30 AM - 08:30 PM",
+      "accessibility": {
+        "elevatorNearest": "Central Elevator Tower",
+        "wheelchairRoute": "From Ground Floor Lobby, take Central Elevator to Floor 1, exit right into Diagnostic Corridor. Room 108 is the second glass door on the left.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "Fasting blood tests require 8-12 hours of water-only fasting. Arrive before 10:00 AM for same-day routine results."
+    },
+    {
+      "code": "RAD",
+      "name": "Radiology & Advanced Diagnostic Imaging",
+      "synonyms": ["x-ray", "mri", "ct scan", "ultrasound", "scan", "imaging", "எக்ஸ்-ரே", "स्कैन", "ఎక్స్-రే"],
+      "floor": 0,
+      "room": "G-102",
+      "wing": "Central Diagnostic Tower",
+      "headDoctor": "Dr. Elena Rostova, MD (Radiology)",
+      "services": ["Digital X-Ray", "3T MRI Scan", "128-Slice CT Scan", "Ultrasound Sonography", "Bone DEXA Scan", "Mammography"],
+      "waitTimeMinutes": 22,
+      "operatingHours": "24/7 for Emergency, 07:00 AM - 09:00 PM for Outpatient",
+      "accessibility": {
+        "elevatorNearest": "Ground Floor Ramp - Zero Steps",
+        "wheelchairRoute": "From Main Lobby, proceed straight down Central Diagnostic Corridor on Ground Floor. Room G-102 is immediately opposite Reception B.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "For MRI scans, remove all metallic jewelry, piercings, and dental plates. For abdominal ultrasound, fast for 6 hours."
+    },
+    {
+      "code": "NEUR",
+      "name": "Neurology & Brain Sciences",
+      "synonyms": ["neurologist", "brain doctor", "headache specialist", "nerve specialist", "stroke clinic", "நரம்பியல்", "न्यूरोलॉजिस्ट", "నాడీ వైద్యుడు"],
+      "floor": 3,
+      "room": "305",
+      "wing": "North Wing",
+      "headDoctor": "Dr. Marcus Thorne, MD, PhD",
+      "services": ["EEG (Electroencephalogram)", "EMG / Nerve Conduction", "Migraine Clinic", "Parkinson's Assessment", "Epilepsy Monitoring"],
+      "waitTimeMinutes": 25,
+      "operatingHours": "09:00 AM - 05:00 PM",
+      "accessibility": {
+        "elevatorNearest": "Elevator Bank A",
+        "wheelchairRoute": "Take Elevator Bank A to Floor 3, exit straight and proceed past Nursing Station 3. Room 305 is on the left with automated wide doors.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "For EEG exams, wash hair the night before and do not apply hair oils, sprays, or gels."
+    },
+    {
+      "code": "ORTH",
+      "name": "Orthopedics & Joint Reconstruction",
+      "synonyms": ["bone specialist", "orthopedic", "fracture clinic", "joint replacement", "knee pain", "எலும்பு மருத்துவர்", "हड्डी के डॉक्टर", "ఎముకల నిపుణుడు"],
+      "floor": 1,
+      "room": "118",
+      "wing": "South Wing",
+      "headDoctor": "Dr. Rajeshwar Sharma, MS (Ortho), MCh",
+      "services": ["Fracture Casting", "Joint Injections", "Knee & Hip Arthritis Care", "Spine Consultation", "Sports Injury Clinic"],
+      "waitTimeMinutes": 15,
+      "operatingHours": "08:30 AM - 06:00 PM",
+      "accessibility": {
+        "elevatorNearest": "Elevator Bank B (South Wing)",
+        "wheelchairRoute": "Take Elevator Bank B to Floor 1. Room 118 is located next to the Orthopedic Rehabilitation Gym with direct ramp access.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "Bring prior X-rays or MRI disks and wear loose clothing for limb examination."
+    },
+    {
+      "code": "ONCO",
+      "name": "Comprehensive Oncology Center",
+      "synonyms": ["cancer specialist", "oncologist", "chemotherapy", "radiation", "புற்றுநோய் மருத்துவர்", "कैंसर विशेषज्ञ", "క్యాన్సర్ నిపుణుడు"],
+      "floor": 3,
+      "room": "320",
+      "wing": "East Surgical Pavilion",
+      "headDoctor": "Dr. Priya Ananthakrishnan, MD, DM (Oncology)",
+      "services": ["Medical Oncology", "Chemotherapy Daycare", "Immuno-Oncology", "Surgical Oncology Consult", "Palliative Care"],
+      "waitTimeMinutes": 12,
+      "operatingHours": "08:00 AM - 06:00 PM",
+      "accessibility": {
+        "elevatorNearest": "Pavilion Express Elevators",
+        "wheelchairRoute": "Take East Pavilion Elevator to Floor 3. Room 320 features quiet lounge access and private triage bays.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "Patients receiving chemotherapy should have complete blood counts drawn 24 hours prior."
+    },
+    {
+      "code": "PED",
+      "name": "Pediatrics & Child Wellness",
+      "synonyms": ["child specialist", "pediatrician", "baby doctor", "vaccination", "குழந்தை மருத்துவர்", "बच्चों के डॉक्टर", "పిల్లల వైద్యుడు"],
+      "floor": 1,
+      "room": "104",
+      "wing": "North Wing",
+      "headDoctor": "Dr. Kavita Narayanan, MD (Pediatrics)",
+      "services": ["Immunization & Vaccines", "Growth & Nutrition Monitoring", "Pediatric Asthma Care", "Newborn Checkup"],
+      "waitTimeMinutes": 10,
+      "operatingHours": "08:00 AM - 08:00 PM",
+      "accessibility": {
+        "elevatorNearest": "Elevator Bank A",
+        "wheelchairRoute": "Stroller & wheelchair friendly wide hallway on Floor 1, North Wing, Room 104 with child-safe play area.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "Bring the child's official vaccination record booklet."
+    },
+    {
+      "code": "EMERG",
+      "name": "Emergency & Trauma Resuscitation Center",
+      "synonyms": ["emergency", "casualty", "urgent care", "trauma", "ambulance", "அவசர சிகிச்சை", "आपातकालीन", "అత్యవసర విభాగం"],
+      "floor": 0,
+      "room": "G-001",
+      "wing": "South-East Pavilion",
+      "headDoctor": "Dr. Arthur Vance, MD, FACEP",
+      "services": ["Level 1 Trauma Care", "Cardiac Arrest Resuscitation", "Stroke Fast-Track", "Acute Poisoning Management", "Minor Injury Stitching"],
+      "waitTimeMinutes": 0,
+      "operatingHours": "24 Hours / 7 Days / 365 Days",
+      "accessibility": {
+        "elevatorNearest": "Direct ambulance bay ramp & zero-step barrier-free emergency lobby",
+        "wheelchairRoute": "Dedicated Emergency Bay on South-East Ground Floor with immediate triage wheelchair transfer.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "No appointment needed. Patients triaged by clinical acuity."
+    },
+    {
+      "code": "PHARM",
+      "name": "Central Hospital Pharmacy",
+      "synonyms": ["pharmacy", "medicines", "drug store", "chemist", "மருந்தகம்", "दवाखाना", "మందుల షాప్"],
+      "floor": 0,
+      "room": "G-110",
+      "wing": "Main Atrium",
+      "headDoctor": "Chief Pharmacist Susan Reed, PharmD",
+      "services": ["Outpatient Prescription Dispensing", "Specialty Biologics", "Medication Counseling", "Refill Management"],
+      "waitTimeMinutes": 6,
+      "operatingHours": "24 Hours / 7 Days",
+      "accessibility": {
+        "elevatorNearest": "Directly in Main Ground Floor Atrium",
+        "wheelchairRoute": "Ground Floor Atrium, counters 1 & 2 are lowered for wheelchair accessibility.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "Present your Doctor's digital or physical prescription and hospital MRN card."
+    },
+    {
+      "code": "NEPH",
+      "name": "Nephrology & Renal Dialysis Center",
+      "synonyms": ["kidney specialist", "dialysis", "nephrologist", "kidney doctor", "சிறுநீரக மருத்துவர்", "गुर्दे के डॉक्टर", "మూత్రపిండాల నిపుణుడు"],
+      "floor": 2,
+      "room": "228",
+      "wing": "South Wing",
+      "headDoctor": "Dr. Anand Chandrasekar, MD, DM (Nephro)",
+      "services": ["Hemodialysis", "Peritoneal Dialysis", "Chronic Kidney Disease Clinic", "Hypertension Management"],
+      "waitTimeMinutes": 14,
+      "operatingHours": "06:00 AM - 09:00 PM",
+      "accessibility": {
+        "elevatorNearest": "Elevator Bank B (South Wing)",
+        "wheelchairRoute": "Take Elevator Bank B to Floor 2, proceed through Dialysis Care Corridor to Room 228.",
+        "tactilePath": true,
+        "hearingLoop": true
+      },
+      "preparationGuidelines": "Dialysis patients should weigh in at Nursing Station 2 prior to connecting."
+    }
+  ],
+  "insuranceAndBilling": {
+    "empaneledProviders": ["Star Health", "Max Bupa", "HDFC ERGO", "Apollo Munich", "MediBuddy", "UnitedHealthcare", "BlueCross BlueShield", "Cigna", "Medicare"],
+    "tpaDeskLocation": "Ground Floor, Room G-105, Next to Main Billing",
+    "cashlessClaimProcedure": "Submit Government ID, Insurance e-Card, and Admission/Treatment Referral to TPA Desk at Room G-105 for immediate pre-authorization."
+  },
+  "generalHospitalRules": {
+    "visitingHours": "11:00 AM - 01:00 PM and 04:30 PM - 07:30 PM",
+    "wifiNetwork": "GuardianEye_Patient_Guest (No password required)",
+    "cafeteriaLocation": "Basement Floor B-1 and Ground Floor Atrium Garden Cafe",
+    "helpDesk": "Dial 100 from any internal hospital phone or visit Help Desk at Main Lobby"
+  },
+  "faqs": [
+    {
+      "question": "How do I reach Cardiology?",
+      "answer": "Cardiology is on Floor 2, Room 214 in the North Wing. Take Elevator Bank A from the Main Lobby to the 2nd floor, turn left, and Room 214 will be on your right.",
+      "tamilAnswer": "இதயவியல் துறை (Cardiology) 2வது மாடியில், அறை 214ல் உள்ளது. பிரதான நுழைவு வாயிலில் உள்ள மின்தூக்கி A (Elevator A) மூலம் 2வது மாடிக்கு சென்று இடதுபுறம் திரும்பவும்.",
+      "hindiAnswer": "कार्डियोलॉजी विभाग दूसरी मंजिल (Floor 2), कमरा नंबर 214 में है। मुख्य लॉबी से लिफ्ट A लेकर 2nd फ्लोर पर जाएं और बाईं ओर मुड़ें।",
+      "teluguAnswer": "కార్డియాలజీ విభాగం 2వ అంతస్తు (Floor 2), రూమ్ నెం 214 లో ఉంది. మెయిన్ లాబీ నుండి లిఫ్ట్ A తీసుకొని 2వ అంతస్తుకి వెళ్లి ఎడమవైపు తిరగండి."
+    },
+    {
+      "question": "Where is the blood test lab located?",
+      "answer": "Central Pathology Lab is on Floor 1, Room 108 in the Central Diagnostic Tower. Take the Central Elevator to Floor 1.",
+      "tamilAnswer": "இரத்த பரிசோதனை கூடம் 1வது மாடியில், அறை 108ல் உள்ளது. சென்ட்ரல் மின்தூக்கி மூலம் 1வது மாடிக்கு செல்லவும்.",
+      "hindiAnswer": "ब्लड टेस्ट पैथोलॉजी लैब पहली मंजिल (Floor 1), कमरा 108 में है। सेंट्रल लिफ्ट से 1st फ्लोर पर जाएं।",
+      "teluguAnswer": "రక్త పరీక్షల ల్యాబ్ 1వ అంతస్తు (Floor 1), రూమ్ 108 లో ఉంది. సెంట్రల్ లిఫ్ట్ ద్వారా 1వ అంతస్తుకు చేరుకోవచ్చు."
+    },
+    {
+      "question": "What is the wheelchair route to Radiology?",
+      "answer": "Radiology is on the Ground Floor, Room G-102. There are zero steps. Enter through the Main Lobby and follow the wide tactile ramp straight down the Central Diagnostic Corridor for 30 meters.",
+      "tamilAnswer": "ரேடியாலஜி தரைத்தளத்தில் (Ground Floor), அறை G-102ல் அமைந்துள்ளது. படிகள் எதுவும் இல்லை, பிரதான லாபியிலிருந்து நேராக செல்லலாம்.",
+      "hindiAnswer": "रेडियोलॉजी ग्राउंड फ्लोर पर कमरा G-102 में स्थित है। इसमें कोई सीढ़ियां नहीं हैं, व्हीलचेयर रैंप से सीधा रास्ता है।",
+      "teluguAnswer": "రేడియాలజీ గ్రౌండ్ ఫ్లోర్‌లో రూమ్ G-102 లో ఉంది. వీల్‌చైర్ కోసం అనువైన ర్యాంప్ ద్వారా సులభంగా వెళ్లవచ్చు."
+    }
+  ]
+}

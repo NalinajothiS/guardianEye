@@ -1,0 +1,176 @@
+// Prisma Schema for GuardianEye Healthcare Operations & Patient Navigation Platform
+// Compatible with MySQL (Production) and SQLite (Local Zero-Config Dev)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATIENT
+  HOSPITAL_ADMIN
+  CLINIC_STAFF
+  DOCTOR
+}
+
+enum AccessibilityMode {
+  STANDARD
+  WHEELCHAIR
+  BLIND
+  DEAF
+  ELDERLY
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CHECKED_IN
+  IN_CONSULTATION
+  DIAGNOSTICS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum ReferralPriority {
+  ROUTINE
+  URGENT
+  EMERGENCY
+}
+
+enum ReferralStatus {
+  PENDING
+  ACCEPTED
+  SCHEDULED
+  COMPLETED
+  REJECTED
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  passwordHash     String
+  name             String
+  role             Role              @default(PATIENT)
+  phoneNumber      String?
+  preferredLanguage String           @default("en") // en, ta, hi, te
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  patientProfile   PatientProfile?
+  auditLogs        AuditLog[]
+}
+
+model PatientProfile {
+  id                  String             @id @default(uuid())
+  userId              String             @unique
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fhirId              String             @unique
+  dateOfBirth         DateTime?
+  gender              String?            // male, female, other
+  accessibilityMode   AccessibilityMode  @default(STANDARD)
+  emergencyContact    String?
+  medicalRecordNumber String             @unique
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  appointments        Appointment[]
+  careJourneys        CareJourney[]
+  referrals           Referral[]
+}
+
+model Department {
+  id                    String         @id @default(uuid())
+  code                  String         @unique // CARD, RAD, ONCO, NEUR, ORTH, LAB, etc.
+  name                  String
+  floor                 Int            // 0 (Ground), 1, 2, 3
+  roomNumber            String
+  buildingWing          String         // North Wing, South Wing, Diagnostic Center, etc.
+  isWheelchairAccessible Boolean        @default(true)
+  currentWaitMinutes    Int            @default(15)
+  headDoctor            String?
+  operatingHours        String         @default("08:00 AM - 08:00 PM")
+  description           String?
+  appointments          Appointment[]
+  referrals             Referral[]
+}
+
+model Doctor {
+  id             String      @id @default(uuid())
+  name           String
+  specialty      String
+  departmentCode String
+  roomNumber     String
+  availableDays  String      // "Mon, Tue, Wed, Thu, Fri"
+  qualifications String
+  languagesSpoken String     // "English, Tamil, Hindi, Telugu"
+}
+
+model Appointment {
+  id             String            @id @default(uuid())
+  fhirId         String            @unique
+  patientId      String
+  patient        PatientProfile    @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  departmentId   String
+  department     Department        @relation(fields: [departmentId], references: [id])
+  doctorName     String
+  scheduledAt    DateTime
+  status         AppointmentStatus @default(SCHEDULED)
+  reason         String
+  notes          String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model CareJourney {
+  id                       String    @id @default(uuid())
+  patientId                String
+  patient                  PatientProfile @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  title                    String
+  currentStepIndex         Int       @default(0)
+  totalSteps               Int       @default(5)
+  stepsJson                String    // Serialized array of pathway step objects
+  estimatedDurationMinutes Int       @default(60)
+  status                   String    @default("IN_PROGRESS") // IN_PROGRESS, COMPLETED, DELAYED
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+}
+
+model Referral {
+  id             String           @id @default(uuid())
+  fhirId         String           @unique
+  patientId      String
+  patient        PatientProfile   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  fromClinicName String
+  departmentId   String
+  department     Department       @relation(fields: [departmentId], references: [id])
+  priority       ReferralPriority @default(ROUTINE)
+  status         ReferralStatus   @default(PENDING)
+  clinicalNotes  String
+  diagnosisCode  String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model AuditLog {
+  id           String    @id @default(uuid())
+  userId       String?
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action       String    // LOGIN, CHAT_QUERY, NAVIGATION_REQUEST, FHIR_READ, SIMPLIFY_TERM
+  resource     String    // Patient, Navigation, RAG, etc.
+  ipAddress    String?
+  userAgent    String?
+  metadataJson String?   // Sanitized context
+  createdAt    DateTime  @default(now())
+}
+
+model NavigationLog {
+  id                String            @id @default(uuid())
+  origin            String
+  destination       String
+  language          String            @default("en")
+  accessibilityMode AccessibilityMode @default(STANDARD)
+  estimatedWalkTime Int               // in seconds
+  createdAt         DateTime          @default(now())
+}
